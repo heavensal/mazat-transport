@@ -71,7 +71,7 @@ Read [the architecture guide](docs/project-structure.md) before a structural mig
 
 ## Deployment
 
-The included GitHub Actions workflow builds and deploys the `main` branch to GitHub Pages. Configure repository secrets and variables before deployment, then verify the production domain, HTTPS, `robots.txt`, sitemap and contact flows after the first release.
+The included GitHub Actions workflow builds and deploys the `main` branch to GitHub Pages. It does not run formatting, linting or tests: run those locally when you want to verify your work before a commit. Configure repository secrets and variables before deployment, then verify the production domain, HTTPS, `robots.txt`, sitemap and contact flows after the first release.
 
 ## Keep this README generic
 

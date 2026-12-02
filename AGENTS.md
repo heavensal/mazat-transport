@@ -9,19 +9,20 @@
 
 ## Read the smallest relevant source of truth
 
-| Current task                                                                              | Read before acting                      |
-| ----------------------------------------------------------------------------------------- | --------------------------------------- |
-| Create, move, or organize source files                                                    | `docs/project-structure.md`             |
-| Build or change an interface                                                              | `DESIGN.md`                             |
-| Add, remove, or migrate a published language; translate content; change locale-aware URLs | `.agents/skills/language/SKILL.md`      |
-| Create or change a blog or article route                                                  | `.agents/skills/blog/SKILL.md`          |
-| Create or change a FAQ                                                                    | `.agents/skills/faq/SKILL.md`           |
-| Create or change reviews                                                                  | `.agents/skills/reviews/SKILL.md`       |
-| Change a Forge CMS import, form delivery, variables, authentication, or rebuild           | `.agents/skills/forge/SKILL.md`         |
-| Change metadata, indexing, sitemap, or structured data                                    | `.agents/skills/technical-seo/SKILL.md` |
-| Perform a dedicated accessibility audit or complex interaction change                     | `.agents/skills/accessibility/SKILL.md` |
-| Perform a dedicated GEO request or audit                                                  | `.agents/skills/geo/SKILL.md`           |
-| User sends `/build`                                                                       | `.agents/skills/build/SKILL.md`         |
+| Current task                                                                              | Read before acting                       |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Create, move, or organize source files                                                    | `docs/project-structure.md`              |
+| Build or change an interface                                                              | `DESIGN.md`                              |
+| Add, remove, or migrate a published language; translate content; change locale-aware URLs | `.agents/skills/language/SKILL.md`       |
+| Create or change a blog or article route                                                  | `.agents/skills/blog/SKILL.md`           |
+| Create or change a FAQ                                                                    | `.agents/skills/faq/SKILL.md`            |
+| Create or change reviews                                                                  | `.agents/skills/reviews/SKILL.md`        |
+| Change a Forge CMS import, form delivery, variables, authentication, or rebuild           | `.agents/skills/forge/SKILL.md`          |
+| Explicitly request a complete final-site SEO, GEO and accessibility audit                 | `.agents/skills/site-audit/SKILL.md`     |
+| Explicitly request fixes from a named final-site audit report                             | `.agents/skills/site-audit-fix/SKILL.md` |
+| User sends `/build`                                                                       | `.agents/skills/build/SKILL.md`          |
+| User sends `/audit-site`                                                                  | `.agents/skills/site-audit/SKILL.md`     |
+| User sends `/fix-site-audit`                                                              | `.agents/skills/site-audit-fix/SKILL.md` |
 
 Use the documented skill only when its subject is part of the request. Read linked reference files only when the selected skill requires them.
 
@@ -33,8 +34,8 @@ Use the documented skill only when its subject is part of the request. Read link
 - Do not read, modify, check, or mention `tasks.md` unless the user explicitly asks about that file. It is the owner's personal checklist, not agent context or a delivery backlog.
 - Do not read, modify, check, or mention `todo.md` unless the user explicitly asks about that file. It is the owner's personal action list, not agent context or a delivery backlog.
 - Keep client API credentials and confidential documents out of browser code and public assets.
-- Do not run SEO, GEO, or accessibility optimisation while building ordinary content or interface work. Run it only after an explicit request for an audit or optimisation of a named page or the site. That later pass may improve media formats, alternatives, contrast, semantics, metadata, performance, and robot policies.
-- For SEO, GEO, or accessibility work, use the user's stated observations and inspect the repository only. Do not open localhost or a browser to judge the page. An explicit optimisation request follows two phases: audit first, then implement the relevant corrections.
+- Do not run SEO, GEO, or accessibility work while building ordinary content or interface work. Run the final complete audit only after an explicit request that the finished site be audited, then correct only the findings the user selects.
+- Final site audits use repository source and generated output only. Do not open localhost, a browser, a deployed page, or an external score tool to judge the page.
 
 ## Project operations
 

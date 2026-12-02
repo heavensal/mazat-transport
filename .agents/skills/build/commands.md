@@ -11,20 +11,19 @@ Utilisateur : /build-faq Ajoute une FAQ sous les services.
 
 ## Sélection de la fonctionnalité
 
-| Commande               | Fonctionnalité sélectionnée | Suite du workflow                                                                        |
-| ---------------------- | --------------------------- | ---------------------------------------------------------------------------------------- |
-| `/build-faq`           | FAQ                         | Utilise le skill FAQ et son fallback Forge.                                              |
-| `/build-reviews`       | Avis                        | Demande ou utilise la source choisie : Google Places, Forge ou avis locaux authentiques. |
-| `/build-blog`          | Blog                        | Utilise les articles Forge statiques uniquement lorsqu’un blog est demandé.              |
-| `/build-forge`         | Forge                       | Modifie l’envoi de formulaire ou une connexion CMS Forge.                                |
-| `/build-language`      | Langues                     | Ajoute ou migre des langues publiées, traductions ou URLs localisées.                    |
-| `/build-seo`           | SEO technique               | Audite le périmètre demandé, puis réalise ses corrections.                               |
-| `/build-accessibility` | Accessibilité               | Audite le périmètre demandé, puis réalise ses corrections.                               |
-| `/build-geo`           | GEO                         | Audite le périmètre demandé, puis réalise ses corrections.                               |
+| Commande          | Fonctionnalité sélectionnée | Suite du workflow                                                                        |
+| ----------------- | --------------------------- | ---------------------------------------------------------------------------------------- |
+| `/build-faq`      | FAQ                         | Utilise le skill FAQ et son fallback Forge.                                              |
+| `/build-reviews`  | Avis                        | Demande ou utilise la source choisie : Google Places, Forge ou avis locaux authentiques. |
+| `/build-blog`     | Blog                        | Utilise les articles Forge statiques uniquement lorsqu’un blog est demandé.              |
+| `/build-forge`    | Forge                       | Modifie l’envoi de formulaire ou une connexion CMS Forge.                                |
+| `/build-language` | Langues                     | Ajoute ou migre des langues publiées, traductions ou URLs localisées.                    |
+| `/audit-site`     | Audit final                 | Audite entièrement le site : SEO, GEO et accessibilité.                                  |
+| `/fix-site-audit` | Corrections d’audit         | Corrige les constats sélectionnés d’un rapport d’audit final.                            |
 
 Chaque workflow réalise son périmètre, restitue le résultat, puis demande quelle fonctionnalité traiter ensuite.
 
-Pour SEO, GEO et accessibilité, le constat de l’utilisateur sert de point de départ : l’assistant inspecte le dépôt, sans ouvrir localhost ni navigateur. Une commande d’optimisation passe d’abord par un audit ciblé, puis applique les corrections trouvées.
+`/audit-site` ne s’utilise qu’une fois le développement terminé. Il inspecte le dépôt et le build sans ouvrir localhost ni navigateur, puis crée un rapport. `/fix-site-audit` applique ensuite uniquement les constats que l’utilisateur demande de corriger.
 
 ## Commandes terminal
 

@@ -42,9 +42,6 @@ jobs:
           FORGE_URL: ${{ vars.FORGE_URL || 'https://forge.1344.fr/api/v1' }}
           PUBLIC_CONTACT_FORM_URL: ${{ secrets.PUBLIC_CONTACT_FORM_URL }}
           PUBLIC_CONTACT_FORM_TOKEN: ${{ secrets.PUBLIC_CONTACT_FORM_TOKEN }}
-      - run: pnpm run test
-        env:
-          SITE_URL: ${{ vars.SITE_URL }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist

@@ -1,36 +1,64 @@
 ---
-import PageHero from '../../components/PageHero.astro';
-import type { RegisteredContentPage } from '../../site/pages';
-
-interface Props {
-  page: RegisteredContentPage;
-}
+import PageHero from '../components/PageHero.astro';
 
 const { page } = Astro.props;
 ---
 
 <PageHero page={page} />
-<section class="mx-auto max-w-3xl px-0 py-16 md:py-24">
-  <h2 class="mt-10 mb-4 text-2xl font-bold">Ce que cette version utilise</h2>
+<section class="mx-auto w-11/12 max-w-3xl py-16 md:w-5/6 md:py-24">
+  <h2 class="mt-10 mb-4 text-2xl font-bold">Services Google facultatifs</h2>
   <p>
     Aucun outil d’analyse d’audience ou de publicité n’est ajouté au site. Les
-    suggestions Google se chargent pendant la saisie d’une adresse dans le
-    formulaire. Elle établit alors une connexion avec Google ; sa{' '}
-    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" aria-description="S’ouvre dans un nouvel onglet">
+    avis Google sont facultatifs : ils restent floutés et inaccessibles tant que
+    vous ne les avez pas acceptés. Votre choix est conservé dans votre
+    navigateur afin de ne pas vous le redemander à chaque visite.
+  </p>
+  <p>
+    Vous pouvez accepter ou refuser les cookies Google. Un refus ne bloque pas
+    la navigation, le formulaire ni la demande de devis. Il empêche seulement
+    l’affichage des avis Google sur l’accueil.
+  </p>
+  <button
+    type="button"
+    data-google-consent-manage
+    class="mt-2 min-h-11 rounded-sm border border-slate-400 bg-white px-4 py-2 font-bold text-slate-800"
+  >
+    Gérer les cookies Google
+  </button>
+  <h2 class="mt-10 mb-4 text-2xl font-bold">Recherche d’adresse</h2>
+  <p>
+    Les suggestions Google se chargent seulement lorsque vous commencez une
+    recherche d’adresse dans le formulaire. Vous pouvez toujours compléter les
+    champs manuellement. Google reçoit alors votre recherche et les données
+    techniques de connexion nécessaires au service ; sa{' '}
+    <a
+      href="https://policies.google.com/privacy"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-description="S’ouvre dans un nouvel onglet"
+    >
       politique de confidentialité
-    </a>
+    </a>{' '}
     s’applique. Vous pouvez compléter les champs sans sélectionner de
     suggestion. Le formulaire n’est pas enregistré dans le stockage local.
   </p>
-  <h2 class="mt-10 mb-4 text-2xl font-bold">Liens vers d’autres sites</h2>
+  <h2 class="mt-10 mb-4 text-2xl font-bold">Liens externes</h2>
   <p>
-    Les liens des avis ouvrent Google Maps. Les avis sont chargés depuis Google
-    à l’ouverture de l’accueil. Les règles de confidentialité de ce service
-    s’appliquent après votre navigation vers ce site.
+    Les liens vers Google Maps, Déménagement24 et Nextories ouvrent ces sites
+    dans un nouvel onglet. Leurs propres règles de confidentialité s’appliquent
+    lorsque vous les consultez.
   </p>
-  <h2 class="mt-10 mb-4 text-2xl font-bold">Évolutions à venir</h2>
+  <h2 class="mt-10 mb-4 text-2xl font-bold">Évolution des services</h2>
   <p>
     L’ajout d’un service externe ou d’un outil de mesure nécessite de revoir
     cette information et les choix proposés avant son activation.
   </p>
 </section>
+
+<script>
+  document
+    .querySelector('[data-google-consent-manage]')
+    ?.addEventListener('click', () => {
+      document.dispatchEvent(new CustomEvent('google-consent-open'));
+    });
+</script>

@@ -1,12 +1,7 @@
 ---
-import PageHero from '../../components/PageHero.astro';
-import { business } from '../../site/config';
-import type { RegisteredContentPage } from '../../site/pages';
-import niceCity from '../../assets/images/nice-city.jpg';
-
-interface Props {
-  page: RegisteredContentPage;
-}
+import PageHero from '../components/PageHero.astro';
+import { business } from '../../site/company';
+import niceCity from '../../assets/images/nice/city.jpg';
 
 const { page } = Astro.props;
 ---

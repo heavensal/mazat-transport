@@ -1,17 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { stripTypeScriptTypes } from 'node:module';
 import { runInNewContext } from 'node:vm';
 
 async function load(path) {
-  const source = stripTypeScriptTypes(
-    await readFile(new URL(path, import.meta.url), 'utf8'),
-  );
+  const source = await readFile(new URL(path, import.meta.url), 'utf8');
   return import(
     `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`
   );
 }
-const { parisDate, callbackSlots } = await load('../src/lib/quote-schedule.ts');
+const { parisDate, callbackSlots } = await load('../src/lib/quote-schedule.js');
 assert.equal(parisDate(new Date('2026-11-26T23:30:00Z')), '2026-11-27');
 for (const instant of [
   '2026-03-28T23:30:00Z',
@@ -33,7 +30,7 @@ assert.equal(evening[0].disabled, true);
 assert.equal(evening[1].disabled, true);
 assert.ok(evening.slice(2).every((s) => !s.disabled));
 
-const { sendFormWithForge } = await load('../src/lib/form-forge.ts');
+const { sendFormWithForge } = await load('../src/integrations/forge/forms.js');
 const originalFetch = globalThis.fetch;
 let calls = 0;
 const payload = {
@@ -74,11 +71,8 @@ try {
   globalThis.fetch = originalFetch;
 }
 
-const photoSource = stripTypeScriptTypes(
-  await readFile(
-    new URL('../src/lib/quote-photos.ts', import.meta.url),
-    'utf8',
-  ),
+const photoSource = (
+  await readFile(new URL('../src/lib/quote-photos.js', import.meta.url), 'utf8')
 ).replaceAll('export ', '');
 let closed = 0;
 const canvas = {
@@ -203,8 +197,11 @@ let pendingResolve,
   pendingReject,
   submissions = [];
 const fakeDocument = { querySelector: element };
-const controller = stripTypeScriptTypes(
-  await readFile(new URL('../src/lib/quote-form.ts', import.meta.url), 'utf8'),
+const controller = (
+  await readFile(
+    new URL('../src/views/quote/components/quoteForm.js', import.meta.url),
+    'utf8',
+  )
 ).replace(/^import .*;\n/gm, '');
 runInNewContext(controller, {
   document: fakeDocument,
@@ -268,7 +265,10 @@ assert.equal(
   'Garde-meubles / stockage, Monte-meubles',
 );
 assert.equal(submissions[0].attachments.length, 3);
-assert.match(submissions[0].fields.message, /DEMANDE DE DEVIS MAZAT/);
+assert.match(
+  submissions[0].fields.message,
+  /DEMANDE DE DEVIS MAZAT TRANSPORTS & DÉMÉNAGEMENT/,
+);
 pendingReject(new Error('Test failure'));
 await firstSend;
 assert.equal(element('#submission-title').textContent, 'L’envoi a échoué');
@@ -342,11 +342,11 @@ const uiContext = {
   },
 };
 for (const [file, exported] of [
-  ['quote-validation.ts', 'setupValidation'],
-  ['quote-photo-picker.ts', 'setupPhotoPicker'],
+  ['quote-validation.js', 'setupValidation'],
+  ['quote-photo-picker.js', 'setupPhotoPicker'],
 ]) {
-  const code = stripTypeScriptTypes(
-    await readFile(new URL(`../src/lib/${file}`, import.meta.url), 'utf8'),
+  const code = (
+    await readFile(new URL(`../src/lib/${file}`, import.meta.url), 'utf8')
   ).replaceAll('export ', '');
   runInNewContext(code + `\nglobalThis.${exported} = ${exported};`, uiContext);
 }

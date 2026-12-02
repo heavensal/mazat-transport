@@ -1,20 +1,15 @@
 ---
-import PageHero from '../../components/PageHero.astro';
-import { business } from '../../site/config';
-import type { RegisteredContentPage } from '../../site/pages';
-
-interface Props {
-  page: RegisteredContentPage;
-}
+import PageHero from '../components/PageHero.astro';
+import { business } from '../../site/company';
 
 const { page } = Astro.props;
 ---
 
 <PageHero page={page} />
-<section class="mx-auto max-w-3xl px-0 py-16 md:py-24">
+<section class="mx-auto w-11/12 max-w-3xl py-16 md:w-5/6 md:py-24">
   <h2 class="mt-10 mb-4 text-2xl font-bold">Responsable du traitement</h2>
   <p>
-    MAZAT TRANSPORT
+    {business.legalName}
     <br />
     {business.address}
     <br />
@@ -22,37 +17,50 @@ const { page } = Astro.props;
     <br />
     <a href={`mailto:${business.email}`}>{business.email}</a>
   </p>
-  <h2 class="mt-10 mb-4 text-2xl font-bold">
-    Le formulaire dans cette version
-  </h2>
+  <h2 class="mt-10 mb-4 text-2xl font-bold">Finalités et base légale</h2>
   <p>
-    Les informations du formulaire restent dans la mémoire de votre navigateur
-    pendant la préparation. Le site ne les enregistre pas dans une base de
-    données ni dans le stockage local. Une actualisation ou la fermeture de la
-    page efface la saisie.
+    Les informations du formulaire servent à faciliter l’étude de votre projet
+    et la réalisation de la prestation demandée. Leur traitement repose sur les
+    démarches précontractuelles demandées par le client et, lorsque la
+    prestation est réalisée, sur l’exécution de la relation contractuelle.
   </p>
+  <h2 class="mt-10 mb-4 text-2xl font-bold">Données collectées</h2>
   <p>
-    Lorsque vous validez l’envoi, le navigateur transmet les champs du
-    formulaire à Forge pour acheminer la demande à MAZAT Transport. Le site affiche le
-    résultat renvoyé par Forge, mais ne peut pas confirmer la réception finale
-    du message dans la messagerie de MAZAT Transport. Vous pouvez joindre jusqu’à trois
-    photos : elles sont réduites et converties en JPEG dans votre navigateur,
-    puis transmises à Forge avec la demande. Le récapitulatif détaillé est
-    destiné à MAZAT Transport ; aucun téléchargement n’est proposé au visiteur.
+    Le formulaire recueille les coordonnées, les adresses, les informations sur
+    le projet, les accès, le volume, les services souhaités, les préférences de
+    rappel, les messages et, si vous les joignez, jusqu’à trois photos. Avant
+    l’envoi, les réponses restent uniquement dans la mémoire du navigateur :
+    elles sont effacées lors de l’actualisation ou de la fermeture de la page.
   </p>
-  <h2 class="mt-10 mb-4 text-2xl font-bold">Avis Google</h2>
+  <h2 class="mt-10 mb-4 text-2xl font-bold">Destinataires</h2>
   <p>
-    Sur l’accueil, le navigateur contacte Google pour afficher une sélection
-    d’avis. Google reçoit les données techniques de connexion nécessaires. Les
-    avis ne sont pas enregistrés dans le stockage local du navigateur. La
-    politique de confidentialité Google et les conditions Google Maps
-    s’appliquent.
+    Lorsque vous envoyez votre demande, elle est transmise à Forge
+    (forge.1344.fr), prestataire informatique chargé de son acheminement, puis à
+    la boîte professionnelle Gmail de Mazat Transports & Déménagement. Les
+    personnes autorisées de MAZAT TRANSPORT y accèdent uniquement pour étudier
+    la demande et réaliser la prestation.
   </p>
-  <h2 class="mt-10 mb-4 text-2xl font-bold">Recherche d’adresse Google</h2>
+  <h2 class="mt-10 mb-4 text-2xl font-bold">Durée de conservation</h2>
   <p>
-    Lorsque vous saisissez une adresse dans le formulaire, Google reçoit vos
-    recherches d’adresse et les données techniques de connexion nécessaires à ce
-    service. Vous pouvez corriger ou compléter les champs manuellement.
+    Les données de demande sont conservées un an, afin d’assurer le suivi annuel
+    de l’activité, puis les données personnelles sont supprimées. Les documents
+    soumis à une obligation légale de conservation, notamment comptable, sont
+    conservés pendant la durée imposée par cette obligation.
+  </p>
+  <h2 class="mt-10 mb-4 text-2xl font-bold">Vos droits</h2>
+  <p>
+    Vous pouvez demander l’accès, la rectification ou l’effacement de vos
+    données en écrivant à{' '}
+    <a href={`mailto:${business.email}`}>{business.email}</a>. Si la prestation
+    n’est pas encore réalisée et qu’aucune obligation légale ne s’y oppose, vous
+    pouvez demander la suppression de votre demande.
+  </p>
+  <h2 class="mt-10 mb-4 text-2xl font-bold">Services Google</h2>
+  <p>
+    Les avis Google ne sont chargés qu’après votre accord. Les suggestions
+    d’adresse sont utilisées uniquement lorsque vous commencez volontairement
+    une recherche d’adresse dans le formulaire. Dans ce cas, Google reçoit votre
+    recherche et les données techniques de connexion nécessaires au service.
     Consultez la{' '}
     <a
       href="https://policies.google.com/privacy"
@@ -72,18 +80,5 @@ const { page } = Astro.props;
       conditions Google Maps
     </a>
     .
-  </p>
-  <h2 class="mt-10 mb-4 text-2xl font-bold">
-    Une question sur votre demande ?
-  </h2>
-  <p>
-    Vous pouvez joindre MAZAT Transport à{' '}
-    <a href={`mailto:${business.email}`}>{business.email}</a>.
-  </p>
-  <p class="mt-8 border-l-3 border-sky-700 bg-sky-50 px-6 py-5 text-slate-700">
-    La politique complète doit encore préciser les finalités et bases légales,
-    les destinataires et prestataires, les durées de conservation et les
-    modalités d’exercice des droits. Ces informations sur le traitement par
-    Forge restent à confirmer avant publication.
   </p>
 </section>

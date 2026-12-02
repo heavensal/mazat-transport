@@ -11,6 +11,8 @@ function isForgeFaq(faq) {
 }
 
 export async function getForgeFaqs(locale = 'fr') {
+  if (import.meta.env.FORGE_FAQ_ENABLED !== 'true') return [];
+
   const token = import.meta.env.FORGE_API_TOKEN;
   if (!token) return [];
 
@@ -27,9 +29,17 @@ export async function getForgeFaqs(locale = 'fr') {
       },
     );
     const payload = response.ok ? await response.json() : null;
+    const faqs =
+      payload &&
+      typeof payload === 'object' &&
+      !Array.isArray(payload) &&
+      Array.isArray(payload.data) &&
+      (!payload.locale || payload.locale === locale)
+        ? payload.data
+        : null;
 
-    if (Array.isArray(payload) && payload.every(isForgeFaq)) {
-      return payload.sort(
+    if (faqs?.every(isForgeFaq)) {
+      return faqs.sort(
         (a, b) => Number(a.position || 0) - Number(b.position || 0),
       );
     }

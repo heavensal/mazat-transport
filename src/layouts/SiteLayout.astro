@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { business, siteUrl } from '../site/company';
+import { business, publicationReady, siteUrl } from '../site/company';
 import { publication } from '../site/publication';
 import GoogleConsent from '../views/components/GoogleConsent.astro';
 import Footer from '../views/components/Footer.astro';
@@ -55,7 +55,9 @@ const socialImageAlt =
     {canonical && <link rel="canonical" href={canonical} />}
     <meta
       name="robots"
-      content={noindex ? 'noindex, follow' : 'index, follow'}
+      content={
+        noindex || !publicationReady ? 'noindex, follow' : 'index, follow'
+      }
     />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

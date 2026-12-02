@@ -1,7 +1,14 @@
 import { pages } from '../site/pages';
-import { siteUrl } from '../site/company';
+import { publicationReady, siteUrl } from '../site/company';
 export function GET() {
-  const paths = ['/', ...pages.map((page) => `/${page.slug}/`)];
+  const paths = publicationReady
+    ? [
+        '/',
+        ...pages
+          .filter((page) => !['legal', 'privacy', 'terms'].includes(page.id))
+          .map((page) => `/${page.slug}/`),
+      ]
+    : [];
   const escape = (s) =>
     s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   return new Response(

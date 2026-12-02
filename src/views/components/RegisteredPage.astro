@@ -2,7 +2,9 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
 const { page } = Astro.props;
-const noindex = page.noindex ?? false;
+const noindex =
+  page.noindex ??
+  (page.id === 'legal' || page.id === 'privacy' || page.id === 'terms');
 ---
 
 <SiteLayout title={page.title} description={page.description} noindex={noindex}>

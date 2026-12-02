@@ -1,12 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import invoiceContract from '../../../assets/images/invoice_contract.jpg';
-
-interface Props {
-  eyebrow: string;
-  heading: string;
-  intro: string;
-}
+import invoiceContract from '../../../assets/images/quote/invoice_contract.jpg';
+import HeroCaption from '../../components/HeroCaption.astro';
 
 const { eyebrow, heading, intro } = Astro.props;
 ---
@@ -46,4 +41,5 @@ const { eyebrow, heading, intro } = Astro.props;
     </h1>
     <p class="max-w-3xl text-lg text-white">{intro}</p>
   </div>
+  <HeroCaption />
 </section>

@@ -1,12 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import seaport from '../../../assets/images/seaport.jpg';
-
-interface Props {
-  eyebrow: string;
-  heading: string;
-  intro: string;
-}
+import seaport from '../../../assets/images/international/seaport.jpg';
+import HeroCaption from '../../components/HeroCaption.astro';
 
 const { eyebrow, heading, intro } = Astro.props;
 ---
@@ -18,7 +13,9 @@ const { eyebrow, heading, intro } = Astro.props;
     aria-hidden="true"
     width={1920}
     height={1080}
+    quality={50}
     loading="eager"
+    fetchpriority="high"
     class="absolute inset-0 h-full w-full object-cover"
   />
   <div class="absolute inset-0 bg-slate-950/75" aria-hidden="true"></div>
@@ -43,4 +40,5 @@ const { eyebrow, heading, intro } = Astro.props;
     </h1>
     <p class="max-w-3xl text-lg text-white">{intro}</p>
   </div>
+  <HeroCaption />
 </section>

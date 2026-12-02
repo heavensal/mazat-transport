@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const { page } = Astro.props;
+const noindex = page.noindex ?? false;
+---
+
+<SiteLayout title={page.title} description={page.description} noindex={noindex}>
+  <slot />
+</SiteLayout>

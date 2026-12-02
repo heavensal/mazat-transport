@@ -1,0 +1,61 @@
+---
+import { getForgeFaqs } from '../../../integrations/forge/faqs.js';
+const fallbackFaqs = [
+  {
+    question: 'Comment obtenir un devis pour mon déménagement ?',
+    answer:
+      'Décrivez les adresses de départ et d’arrivée, les accès, le volume et la date souhaitée. Mazat Transports & Déménagement étudie votre demande et prépare un devis personnalisé. Une visite ou un échange vidéo peut aider à préciser le cubage.',
+  },
+  {
+    question: 'Quelle formule choisir ?',
+    answer:
+      'Économique convient aux cartons déjà préparés. Éco+ ajoute du confort et de la protection. Standard prend en charge les fragiles et les meubles démontables. Premium étend l’emballage au contenu et aux meubles. Luxe / VIP ajoute la remise en place du contenu des placards. Les prestations retenues sont précisées au devis.',
+  },
+  {
+    question: 'Intervenez-vous en dehors de Marseille ?',
+    answer:
+      'Nous accompagnons les projets dans les Bouches-du-Rhône, le Var, les Alpes-Maritimes, partout en France et à l’international selon faisabilité.',
+  },
+  {
+    question: 'Puis-je déménager un piano ou utiliser un monte-meubles ?',
+    answer:
+      'Ces besoins font l’objet d’une étude technique. Indiquez le poids, les dimensions, les étages et les accès. Le monte-meubles dépend des conditions d’accès et des autorisations nécessaires.',
+  },
+  {
+    question: 'Comment se prépare un export maritime ?',
+    answer:
+      'Nous étudions la destination, le volume, la nature des biens et la date souhaitée. Le groupage, le conteneur dédié, l’emballage et la livraison sont définis selon le projet. Frais portuaires, formalités et prestations à destination sont explicités au devis.',
+  },
+  {
+    question: 'La demande en ligne est-elle un devis définitif ?',
+    answer:
+      'Non. Elle permet de préparer l’étude de votre projet. Le devis définitif est établi et validé par Mazat Transports & Déménagement après vérification des accès, du volume, des prestations et des conditions applicables.',
+  },
+];
+
+const forgeFaqs = await getForgeFaqs();
+const faqs = forgeFaqs.length ? forgeFaqs : fallbackFaqs;
+---
+
+<section
+  class="mx-auto grid w-11/12 max-w-7xl gap-10 py-16 md:w-5/6 md:grid-cols-3 md:gap-16 md:py-24"
+  aria-labelledby="faq-title"
+>
+  <div>
+    <p class="mb-5 text-xs font-bold uppercase tracking-widest text-sky-700">
+      Vos questions, nos réponses
+    </p>
+    <h2 id="faq-title" class="mb-4 text-3xl font-bold md:text-4xl">
+      Un départ bien préparé.
+    </h2>
+    <p class="text-slate-600">Les repères pour avancer dans votre projet.</p>
+  </div>
+  <div class="md:col-span-2">
+    {faqs.map((f) => (
+      <details class="border-t border-slate-200 py-5 last:border-b">
+        <summary class="cursor-pointer pr-4 font-bold">{f.question}</summary>
+        <p class="mt-4 text-sm text-slate-600">{f.answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

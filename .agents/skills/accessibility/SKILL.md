@@ -5,7 +5,7 @@ description: 'Implémenter ou auditer accessibilité des interfaces et audits WC
 
 # accessibility
 
-Lire [la règle commune](../../../ACCESSIBILITY.md) avant d'agir, puis uniquement les règles de fonctionnalités qu'elle rend pertinentes pour la tâche.
+Lire [la règle commune](rules.md) avant d'agir, puis uniquement les règles de fonctionnalités qu'elle rend pertinentes pour la tâche.
 
 ## Mise en œuvre
 

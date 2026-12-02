@@ -1,0 +1,136 @@
+---
+import { business } from '../../site/company';
+---
+
+<footer class="bg-slate-950 px-0 pb-24 pt-14 text-slate-200 md:pb-6">
+  <div class="mx-auto grid w-11/12 max-w-7xl grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-8 md:w-5/6 lg:gap-10 [&>div]:min-w-0">
+    <div class="w-fit max-w-full text-center">
+      <a
+        class="flex items-center justify-center"
+        href="/"
+        aria-label="Mazat Transports & Déménagement, retour à l’accueil"
+      >
+        <img
+          class="h-20 w-20"
+          src="/images/mazat-logo-128.png"
+          srcset="/images/mazat-logo-128.webp 128w, /images/mazat-logo-256.webp 256w"
+          sizes="70px"
+          width="90"
+          height="90"
+          alt=""
+        />
+      </a>
+      <p class="mt-3 text-sm text-slate-400">
+        Déménagement & transport.
+        <br />
+        Le soin à chaque étape.
+      </p>
+    </div>
+    <div>
+      <h2 class="mb-6 text-sm font-bold tracking-wide">Votre projet</h2>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/formules/"
+      >
+        Nos cinq formules
+      </a>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/international-maritime/"
+      >
+        Export maritime
+      </a>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/services/"
+      >
+        Services à la carte
+      </a>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/entreprises/"
+      >
+        Entreprises
+      </a>
+    </div>
+    <div>
+      <h2 class="mb-6 text-sm font-bold tracking-wide">Nos interventions</h2>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/demenagement-marseille/"
+      >
+        Marseille & Bouches-du-Rhône
+      </a>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/demenagement-nice/"
+      >
+        Nice & Alpes-Maritimes
+      </a>
+      <p class="mt-3 text-sm text-slate-400">
+        Var · PACA
+        <br />
+        France & international
+        <br />
+        Selon faisabilité
+      </p>
+    </div>
+    <div>
+      <h2 class="mb-6 text-sm font-bold tracking-wide">À votre écoute</h2>
+      <a
+        class="flex min-h-11 items-center text-sm underline-offset-4 hover:underline"
+        href={business.phoneHref}
+      >
+        {business.phone}
+      </a>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href={`mailto:${business.email}`}
+      >
+        {business.email}
+      </a>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/devis/"
+      >
+        Préparer ma demande
+      </a>
+    </div>
+    <div>
+      <h2 class="mb-6 text-sm font-bold tracking-wide">Informations</h2>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/mentions-legales/"
+      >
+        Mentions légales
+      </a>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/confidentialite/"
+      >
+        Confidentialité
+      </a>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/cookies/"
+      >
+        Cookies
+      </a>
+      <a
+        class="flex min-h-11 items-center wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/conditions/"
+      >
+        CGV & médiation
+      </a>
+      <a
+        class="block wrap-break-word py-1 text-sm underline-offset-4 hover:underline"
+        href="/sitemap.xml"
+      >
+        Plan du site
+      </a>
+    </div>
+  </div>
+  <div class="mx-auto mt-12 w-11/12 max-w-7xl border-t border-slate-700 pt-6 text-center text-xs text-slate-400 md:w-5/6">
+    © {new Date().getFullYear()} Mazat Transports & Déménagement
+  </div>
+</footer>

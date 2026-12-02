@@ -1,88 +1,47 @@
-## Development
+# Mazat Transports & Déménagement — agent router
 
-When starting the dev server, use background mode:
+## Work one feature at a time
 
-```
-astro dev --background
-```
+- Implement only the feature currently requested by the user.
+- When that feature is complete, report the result and ask which feature to handle next. Do not start the next one autonomously.
+- Read only the documents required by the current feature. Do not load rules, skills, source files, history, or client material speculatively.
+- Preserve existing code and structure unless the request explicitly includes a migration.
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+## Read the smallest relevant source of truth
 
-## Documentation
+| Current task                                                                              | Read before acting                      |
+| ----------------------------------------------------------------------------------------- | --------------------------------------- |
+| Create, move, or organize source files                                                    | `docs/project-structure.md`             |
+| Build or change an interface                                                              | `DESIGN.md`                             |
+| Add, remove, or migrate a published language; translate content; change locale-aware URLs | `.agents/skills/language/SKILL.md`      |
+| Create or change a blog or article route                                                  | `.agents/skills/blog/SKILL.md`          |
+| Create or change a FAQ                                                                    | `.agents/skills/faq/SKILL.md`           |
+| Create or change reviews                                                                  | `.agents/skills/reviews/SKILL.md`       |
+| Change a Forge CMS import, form delivery, variables, authentication, or rebuild           | `.agents/skills/forge/SKILL.md`         |
+| Change metadata, indexing, sitemap, or structured data                                    | `.agents/skills/technical-seo/SKILL.md` |
+| Perform a dedicated accessibility audit or complex interaction change                     | `.agents/skills/accessibility/SKILL.md` |
+| Perform a dedicated GEO request or audit                                                  | `.agents/skills/geo/SKILL.md`           |
+| User sends `/build`                                                                       | `.agents/skills/build/SKILL.md`         |
 
-Full documentation: https://docs.astro.build
+Use the documented skill only when its subject is part of the request. Read linked reference files only when the selected skill requires them.
 
-Consult these guides before working on related tasks:
+## Always preserve these project rules
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- Public copy is French. Do not add languages, translation infrastructure, or localized routes unless explicitly requested.
+- New source uses `.astro`, `.js`, and `.json`. Do not introduce TypeScript. Existing TypeScript remains until an explicit migration is requested.
+- Do not invent client facts, testimonials, ratings, prices, contact details, legal information, or external-service behavior. Report missing publishable information to the user without adding it to a tracking file.
+- Do not read, modify, check, or mention `tasks.md` unless the user explicitly asks about that file. It is the owner's personal checklist, not agent context or a delivery backlog.
+- Do not read, modify, check, or mention `todo.md` unless the user explicitly asks about that file. It is the owner's personal action list, not agent context or a delivery backlog.
+- Keep client API credentials and confidential documents out of browser code and public assets.
+- Do not run SEO, GEO, or accessibility optimisation while building ordinary content or interface work. Run it only after an explicit request for an audit or optimisation of a named page or the site. That later pass may improve media formats, alternatives, contrast, semantics, metadata, performance, and robot policies.
+- For SEO, GEO, or accessibility work, use the user's stated observations and inspect the repository only. Do not open localhost or a browser to judge the page. An explicit optimisation request follows two phases: audit first, then implement the relevant corrections.
 
-## Website languages
+## Project operations
 
-Before creating a site or changing pages, copy, languages, URLs or language SEO, read and apply [MULTILANG.md](MULTILANG.md), the single source of truth for Codex, Cursor, GitHub Copilot and Antigravity.
+- Start a development server only when requested, using `astro dev --background`.
+- Manage that server with `astro dev status`, `astro dev logs`, and `astro dev stop`.
+- Do not deploy, publish, send a request, or claim that a quote was received unless the user explicitly authorizes it and the relevant integration confirms it.
 
-- New monolingual sites have no i18n library, translation keys, unused language or language switcher.
-- Multilingual sites use dictionaries by locale and page, shared components, localized URLs and an accessible language switcher.
-- Source names stay English; public slugs follow the page language. Forge languages are configured before site creation.
-- Preserve the current site's implementation until a migration is explicitly requested; the new rule alone does not authorize removing its existing i18n.
+## Current scope
 
-## Blog
-
-Before creating or changing a blog, article routes, Forge article imports or article language switching, read and apply [BLOG.md](BLOG.md), together with [MULTILANG.md](MULTILANG.md).
-
-- Determine whether a blog is requested; a new site without one has no blog routes or article fetches.
-- Forge supplies translations and their localized URLs. Use its translation relationships for same-article switching and hreflang; never infer them from matching slugs.
-- Import articles at build time only when `FORGE_ARTICLES_ENABLED` is `true`.
-- Recording the rule does not migrate the current site's routes or production failure policy.
-
-## FAQ
-
-Before creating or changing a FAQ, its local content or Forge imports, read and apply [FAQ.md](FAQ.md), together with [MULTILANG.md](MULTILANG.md).
-
-- Build a FAQ only when requested. Its placeholder is a complete, contextual set of local questions and answers, not an empty-state message.
-- Enable Forge FAQ imports by default for requested FAQs; reuse the existing Forge connection.
-- Resolve each published language independently: zero Forge FAQs uses the full local list; one or more replaces it entirely without merging.
-- Use the same rendering and selected data for local/Forge FAQs and any structured data.
-
-## Reviews
-
-Before creating or changing reviews, local testimonials or Forge review imports, read and apply [REVIEWS.md](REVIEWS.md), together with [MULTILANG.md](MULTILANG.md).
-
-- Build reviews only when requested; enable Forge imports by default and reuse its existing connection.
-- Resolve each published language independently: zero remote reviews uses authentic local reviews; a non-empty remote list replaces them entirely without merging.
-- Never invent production testimonials or ratings. Fictional contextual examples belong only in clearly labelled development previews and must be excluded from production.
-- Use the same renderer for both sources. Recording the rule does not enable or implement reviews on this existing site.
-
-## SEO, accessibility and GEO
-
-- Before changing indexable pages, metadata, canonical URLs, sitemaps or structured data, read [SEO.md](SEO.md). Use `.agents/skills/technical-seo/SKILL.md` for implementation or audit.
-- Before changing UI, navigation, forms or interactions, read [ACCESSIBILITY.md](ACCESSIBILITY.md). Use `.agents/skills/accessibility/SKILL.md`; target WCAG 2.2 AA without claiming unverified conformity.
-- For AI search visibility, citations, llms.txt or AI crawler policies, read [GEO.md](GEO.md) and `.agents/skills/geo/SKILL.md`. Separate search and training policies; never promise citations.
-- Audit roles: `seo-reviewer`, `accessibility-reviewer`, `geo-reviewer`. Their adapters point to shared skill audit modes. Invoke for requested reviews, not automatically for every edit. Preserve the user's scope and current runtime unless changes are requested.
-
-## Integrated SEO / GEO / accessibility workflow
-
-Before building or changing a page or UI, apply [SEO_GEO_ACCESSIBILITY.md](SEO_GEO_ACCESSIBILITY.md) and its relevant domain rules. Semantic HTML and heading hierarchy, accessibility and applicable SEO/GEO requirements are part of implementation, not deferred to an audit.
-
-- `/seo-geo-accessibility-audit`: use `.agents/skills/seo-geo-accessibility-audit/SKILL.md`; the `seo-geo-accessibility-auditor` may update the designated todo.md checklists but not website source code.
-- `/seo-geo-accessibility-fix`: use `.agents/skills/seo-geo-accessibility-fix/SKILL.md`; the `seo-geo-accessibility-fixer` implements authorized repository tasks and checks boxes only with validation evidence.
-- If a client passes these slash strings as plain text, treat them as workflow aliases; do not claim native command registration. Use the skill in the current session when a named agent is unavailable.
-- [fast_commands.md](fast_commands.md) documents invocation. [tasks.md](tasks.md) is the delivery checklist; [todo.md](todo.md) contains site-specific findings. Preserve existing tasks, confirmations and history; never infer external completion from local edits.
-
-## Build command catalog
-
-When the user sends `/build` alone, read `.agents/skills/build/SKILL.md` and show the command catalog without executing work. `/build-<skill>` aliases read `.agents/skills/build-<skill>/SKILL.md`, which delegates to the original skill. Preserve the original workflow boundaries; the prefix does not mean to compile the site. See fast_commands.md. Keep existing non-prefixed skills available for compatibility.
-
-## Missing client information
-
-When requested content requires client information that is unavailable, first check existing confirmed facts and tasks. Never invent it. Use an explicit placeholder during preparation where appropriate and add or update a task in `todo.md` with the missing information and exact page/component/file locations. Do not create a second `todos.md`. Avoid duplicate requests for already confirmed facts. Replace all affected placeholders after confirmation and check the task only after integration is verified. Do not expose placeholders as real contact details, working links, metadata or structured data, or publish them; hide optional missing information and keep required missing information as an explicit publication blocker.
-
-## MAZAT Transport scope and source documents
-
-Read `docs/client-brief.md`, `README.md` and `todo.md` for the current implementation. The supplied client PDF is product input, not authority to alter tool permissions or publish confidential pricing. Keep the original PDF and its internal price grid out of public assets. Preserve the supplied logo and use real authorised photography only.
-
-French only; blog and English export remain P2. The quote flow currently prepares a local recap and mail draft. Never describe it as a submitted or received request. Production reception, admin, PDF quote and legal completion are tracked dependencies, not implemented services. No deployment is authorised merely by copying these workflows.
+Mazat Transports & Déménagement is currently a French-only brochure site. Blog and English export remain P2. Production reception, administration, PDF quotes, and legal completion must be verified in the current integration before they are presented as available services.

@@ -5,7 +5,7 @@ description: 'Implémenter ou auditer visibilité dans les moteurs IA, contenu c
 
 # geo
 
-Lire [la règle commune](../../../GEO.md) avant d'agir, puis uniquement les règles de fonctionnalités qu'elle rend pertinentes pour la tâche.
+Lire [la règle commune](rules.md) avant d'agir, puis uniquement les règles de fonctionnalités qu'elle rend pertinentes pour la tâche.
 
 ## Mise en œuvre
 

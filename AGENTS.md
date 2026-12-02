@@ -9,20 +9,21 @@
 
 ## Read the smallest relevant source of truth
 
-| Current task                                                                              | Read before acting                       |
-| ----------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Create, move, or organize source files                                                    | `docs/project-structure.md`              |
-| Build or change an interface                                                              | `DESIGN.md`                              |
-| Add, remove, or migrate a published language; translate content; change locale-aware URLs | `.agents/skills/language/SKILL.md`       |
-| Create or change a blog or article route                                                  | `.agents/skills/blog/SKILL.md`           |
-| Create or change a FAQ                                                                    | `.agents/skills/faq/SKILL.md`            |
-| Create or change reviews                                                                  | `.agents/skills/reviews/SKILL.md`        |
-| Change a Forge CMS import, form delivery, variables, authentication, or rebuild           | `.agents/skills/forge/SKILL.md`          |
-| Explicitly request a complete final-site SEO, GEO and accessibility audit                 | `.agents/skills/site-audit/SKILL.md`     |
-| Explicitly request fixes from a named final-site audit report                             | `.agents/skills/site-audit-fix/SKILL.md` |
-| User sends `/build`                                                                       | `.agents/skills/build/SKILL.md`          |
-| User sends `/audit-site`                                                                  | `.agents/skills/site-audit/SKILL.md`     |
-| User sends `/fix-site-audit`                                                              | `.agents/skills/site-audit-fix/SKILL.md` |
+| Current task                                                                              | Read before acting                                       |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Place a new source file or component                                                      | `docs/architecture.md`                                   |
+| Move existing source, migrate structure, or resolve an architecture exception             | `docs/architecture.md`, then `docs/project-structure.md` |
+| Build or change an interface                                                              | `DESIGN.md`                                              |
+| Add, remove, or migrate a published language; translate content; change locale-aware URLs | `.agents/skills/language/SKILL.md`                       |
+| Create or change a blog or article route                                                  | `.agents/skills/blog/SKILL.md`                           |
+| Create or change a FAQ                                                                    | `.agents/skills/faq/SKILL.md`                            |
+| Create or change reviews                                                                  | `.agents/skills/reviews/SKILL.md`                        |
+| Change a Forge CMS import, form delivery, variables, authentication, or rebuild           | `.agents/skills/forge/SKILL.md`                          |
+| Explicitly request a complete final-site SEO, GEO and accessibility audit                 | `.agents/skills/site-audit/SKILL.md`                     |
+| Explicitly request fixes from a named final-site audit report                             | `.agents/skills/site-audit-fix/SKILL.md`                 |
+| User sends `/build`                                                                       | `.agents/skills/build/SKILL.md`                          |
+| User sends `/audit-site`                                                                  | `.agents/skills/site-audit/SKILL.md`                     |
+| User sends `/fix-site-audit`                                                              | `.agents/skills/site-audit-fix/SKILL.md`                 |
 
 Use the documented skill only when its subject is part of the request. Read linked reference files only when the selected skill requires them.
 

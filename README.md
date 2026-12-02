@@ -59,7 +59,7 @@ After a variable change, restart the development server or create a new build.
 - `src/assets/`: imported images and videos.
 - `public/`: files served unchanged at stable URLs.
 
-Read [the architecture guide](docs/project-structure.md) before a structural migration. Do not load it for an ordinary text or styling change.
+Read [the architecture rules](docs/architecture.md) before placing new source files. Read [the detailed architecture reference](docs/project-structure.md) only for a structural migration or an exception the short rule does not answer.
 
 ## Working with the project
 

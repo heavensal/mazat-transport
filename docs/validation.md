@@ -1,4 +1,8 @@
-# Validation — 23 November 2026
+# Validation history — 23 November 2026
+
+This is a dated record of checks performed on 23 November 2026. It is not a
+description of the current deployment or a substitute for a new verification.
+The source, credentials and deployment state may have changed since then.
 
 ## Passed
 

@@ -21,7 +21,7 @@ Utilisateur : /build-faq Ajoute une FAQ sous les services.
 | `/audit-site`     | Audit final                 | Audite entièrement le site : SEO, GEO et accessibilité.                                  |
 | `/fix-site-audit` | Corrections d’audit         | Corrige les constats sélectionnés d’un rapport d’audit final.                            |
 
-Chaque workflow réalise son périmètre, restitue le résultat, puis demande quelle fonctionnalité traiter ensuite.
+Chaque workflow de fonctionnalité réalise son périmètre, restitue le résultat, puis demande quelle fonctionnalité traiter ensuite. L’audit final restitue son rapport et attend la sélection des constats à corriger.
 
 `/audit-site` ne s’utilise qu’une fois le développement terminé. Il inspecte le dépôt et le build sans ouvrir localhost ni navigateur, puis crée un rapport. `/fix-site-audit` applique ensuite uniquement les constats que l’utilisateur demande de corriger.
 

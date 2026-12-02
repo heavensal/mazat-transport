@@ -36,11 +36,9 @@ jobs:
         env:
           GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
           ENABLE_MULTILANG: 'false'
-          PUBLICATION_READY: ${{ vars.PUBLICATION_READY || 'false' }}
           SITE_URL: ${{ vars.SITE_URL }}
           FORGE_TOKEN: ${{ secrets.FORGE_TOKEN }}
           FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
-          FORGE_FAQ_ENABLED: 'false'
           FORGE_URL: ${{ vars.FORGE_URL || 'https://forge.1344.fr/api/v1' }}
           PUBLIC_CONTACT_FORM_URL: ${{ secrets.PUBLIC_CONTACT_FORM_URL }}
           PUBLIC_CONTACT_FORM_TOKEN: ${{ secrets.PUBLIC_CONTACT_FORM_TOKEN }}

@@ -614,13 +614,6 @@ const forgeToken = import.meta.env.FORGE_TOKEN ?? '';
           ou envoyer votre demande à Mazat Transports & Déménagement.
         </p>
         <p id="quote-confirmation" class="mb-5 text-sm text-slate-600"></p>
-        <button
-          type="button"
-          id="send-request"
-          class="min-h-12 w-full rounded-sm border border-red-700 bg-red-700 px-5 py-3 text-sm font-bold text-white sm:w-auto"
-        >
-          Envoyer ma demande
-        </button>
       </div>
       <div
         class="form-buttons mt-6 flex flex-col justify-between gap-3 sm:flex-row"
@@ -639,6 +632,14 @@ const forgeToken = import.meta.env.FORGE_TOKEN ?? '';
           id="next"
         >
           Continuer
+        </button>
+        <button
+          type="button"
+          id="send-request"
+          hidden
+          class="min-h-12 flex-1 rounded-sm border border-red-700 bg-red-700 px-5 py-3 text-sm font-bold text-white"
+        >
+          Envoyer ma demande
         </button>
       </div>
     </form>

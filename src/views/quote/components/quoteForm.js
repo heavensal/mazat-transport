@@ -151,6 +151,7 @@ if (form) {
     const isReview = step === active.length;
     review.hidden = !isReview;
     next.hidden = isReview;
+    sendButton.hidden = !isReview;
     previous.hidden = step === 0;
     progress.max = active.length + 1;
     progress.value = step + 1;

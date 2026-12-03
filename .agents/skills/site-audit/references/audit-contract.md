@@ -4,7 +4,7 @@ Read this file only for an explicit full-site audit.
 
 ## Scope
 
-- Inspect every indexable route, every distinct layout/view pattern, shared navigation and footer, and each relevant form or interactive component.
+- Inspect every indexable route, every distinct layout/view pattern, shared navigation and footer, and each relevant form or interactive component. Check redirects, error routes and intentional `noindex` pages separately; they are not SEO-audit content targets.
 - Use repository source and generated `dist/` HTML. Run the existing local build and relevant repository checks when they help establish evidence.
 - Do not use localhost, a browser, a deployed page, or a third-party score tool. State these limits in the report.
 - `tasks.md` and `todo.md` are owner-only documents. Do not read or modify them.

@@ -39,4 +39,4 @@ export const business = {
   reviewsUrl:
     'https://www.demenagement24.com/demenageurs/NzWxg/mazat-transports-demenagement/',
 };
-export const siteUrl = import.meta.env.SITE_URL || business.domainUrl;
+export const siteUrl = business.domainUrl;

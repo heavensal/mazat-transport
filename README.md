@@ -40,7 +40,6 @@ The development server runs in the background. Open the site through the local U
 
 Copy `.env.example` to `.env` for local development. Never commit `.env` or a real secret.
 
-- `SITE_URL`: public canonical origin, without a path.
 - Browser-visible keys must be restricted at their provider by origin and API scope.
 - Private tokens stay in GitHub Actions secrets or the deployment provider's secret store.
 - A token intentionally exposed to browser code must be narrowly scoped for that single use; it is not private.
@@ -59,7 +58,7 @@ After a variable change, restart the development server or create a new build.
 - `src/assets/`: imported images and videos.
 - `public/`: files served unchanged at stable URLs.
 
-Read [the architecture guide](docs/project-structure.md) before a structural migration. Do not load it for an ordinary text or styling change.
+Read [the architecture rules](docs/architecture.md) before placing new source files. Read [the detailed architecture reference](docs/project-structure.md) only for a structural migration or an exception the short rule does not answer.
 
 ## Working with the project
 

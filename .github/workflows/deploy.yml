@@ -32,16 +32,20 @@ jobs:
           node-version: '26'
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
+      - name: Check production form configuration
+        if: github.event_name != 'pull_request'
+        env:
+          FORGE_TOKEN: ${{ secrets.FORGE_TOKEN }}
+        run: |
+          if [ -z "$FORGE_TOKEN" ]; then
+            echo '::error::Configure the repository secret FORGE_TOKEN with the Forge website API token.'
+            exit 1
+          fi
       - run: pnpm run build
         env:
           GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
-          ENABLE_MULTILANG: 'false'
-          SITE_URL: ${{ vars.SITE_URL }}
+          # Forge uses the website API token for forms and CMS.
           FORGE_TOKEN: ${{ secrets.FORGE_TOKEN }}
-          FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
-          FORGE_URL: ${{ vars.FORGE_URL || 'https://forge.1344.fr/api/v1' }}
-          PUBLIC_CONTACT_FORM_URL: ${{ secrets.PUBLIC_CONTACT_FORM_URL }}
-          PUBLIC_CONTACT_FORM_TOKEN: ${{ secrets.PUBLIC_CONTACT_FORM_TOKEN }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist

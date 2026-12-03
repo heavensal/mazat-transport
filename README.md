@@ -40,7 +40,6 @@ The development server runs in the background. Open the site through the local U
 
 Copy `.env.example` to `.env` for local development. Never commit `.env` or a real secret.
 
-- `SITE_URL`: public canonical origin, without a path.
 - Browser-visible keys must be restricted at their provider by origin and API scope.
 - Private tokens stay in GitHub Actions secrets or the deployment provider's secret store.
 - A token intentionally exposed to browser code must be narrowly scoped for that single use; it is not private.

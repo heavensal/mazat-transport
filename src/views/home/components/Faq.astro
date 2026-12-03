@@ -1,6 +1,5 @@
 ---
-import { getForgeFaqs } from '../../../integrations/forge/faqs.js';
-const fallbackFaqs = [
+const faqs = [
   {
     question: 'Comment obtenir un devis pour mon déménagement ?',
     answer:
@@ -33,8 +32,6 @@ const fallbackFaqs = [
   },
 ];
 
-const forgeFaqs = await getForgeFaqs();
-const faqs = forgeFaqs.length ? forgeFaqs : fallbackFaqs;
 ---
 
 <section

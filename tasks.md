@@ -6,47 +6,47 @@ Checklist générique, en français, pour se rapprocher d’un site terminé. Le
 
 ## Projet
 
-- [ ] Nom de domaine
-- [ ] Hébergement
-- [ ] Langue principale
+- [x] Nom de domaine
+- [x] Hébergement
+- [x] Langue principale
 - [ ] Langues supplémentaires
-- [ ] Pages et parcours
+- [x] Pages et parcours
 - [ ] Mentions légales
 - [ ] Politique de confidentialité
-- [ ] Politique cookies
+- [x] Politique cookies
 - [ ] Conditions générales
 - [ ] Médiation
-- [ ] Consentement cookies
+- [x] Consentement cookies
 
 ## Design
 
-- [ ] Références visuelles
-- [ ] Couleurs
-- [ ] Typographies
-- [ ] Logo
-- [ ] Icônes et favicon
-- [ ] Photos et droits
-- [ ] Image de partage
-- [ ] Mobile
+- [x] Références visuelles
+- [x] Couleurs
+- [x] Typographies
+- [x] Logo
+- [x] Icônes et favicon
+- [x] Photos et droits
+- [x] Image de partage
+- [x] Mobile
 
 ## Contenu
 
-- [ ] Informations entreprise
-- [ ] Textes de pages
-- [ ] Offres et tarifs
-- [ ] Appels à l’action
-- [ ] Validation client
+- [x] Informations entreprise
+- [x] Textes de pages
+- [x] Offres et tarifs
+- [x] Appels à l’action
+- [x] Validation client
 
 ## CMS Forge
 
-- [ ] Website Forge
-- [ ] Email destinataire
-- [ ] Token Forge
-- [ ] Formulaire
-  - [ ] Champs
-  - [ ] Validation
-  - [ ] Envoi réel
-  - [ ] Réception email
+- [x] Website Forge
+- [x] Email destinataire
+- [x] Token Forge
+- [x] Formulaire
+  - [x] Champs
+  - [x] Validation
+  - [x] Envoi réel
+  - [x] Réception email
 - [ ] FAQ
   - [ ] FAQ nécessaire
   - [ ] Contenu Forge ou fallback local
@@ -60,14 +60,14 @@ Checklist générique, en français, pour se rapprocher d’un site terminé. Le
 
 ## Publication
 
-- [ ] Branche de publication
-- [ ] GitHub Action de déploiement
-- [ ] GitHub Pages
-- [ ] Domaine personnalisé
-- [ ] DNS
-- [ ] HTTPS
-- [ ] Variables et secrets
-- [ ] Site publié
+- [x] Branche de publication
+- [x] GitHub Action de déploiement
+- [x] GitHub Pages
+- [x] Domaine personnalisé
+- [x] DNS
+- [x] HTTPS
+- [x] Variables et secrets
+- [x] Site publié
 
 ### GitHub Action de déploiement
 
@@ -75,10 +75,10 @@ Le template contient `.github/workflows/deploy.yml`. Le workflow se déclenche s
 
 À vérifier pour chaque projet :
 
-- [ ] Déclencheur `push` sur `main`
-- [ ] Build Astro réussi
-- [ ] Déploiement GitHub Pages réussi
-- [ ] Site mis à jour après un merge
+- [x] Déclencheur `push` sur `main`
+- [x] Build Astro réussi
+- [x] Déploiement GitHub Pages réussi
+- [x] Site mis à jour après un merge
 
 ### Connecter un domaine à GitHub Pages
 
@@ -101,16 +101,16 @@ Le template contient `.github/workflows/deploy.yml`. Le workflow se déclenche s
 
 ## Optimisation demandée
 
-- [ ] Audit SEO demandé
-- [ ] Audit GEO demandé
-- [ ] Audit accessibilité demandé
-- [ ] Corrections réalisées
-- [ ] Score ou contrôle refait par le propriétaire
+- [x] Audit SEO demandé
+- [x] Audit GEO demandé
+- [x] Audit accessibilité demandé
+- [x] Corrections réalisées
+- [x] Score ou contrôle refait par le propriétaire
 
 ## Livraison
 
-- [ ] Accès et propriétaires
+- [x] Accès et propriétaires
 - [ ] Factures
 - [ ] Renouvellements
-- [ ] Services tiers
+- [x] Services tiers
 - [ ] Actions restantes dans `todo.md`
